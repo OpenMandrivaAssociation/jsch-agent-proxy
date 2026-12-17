@@ -1,14 +1,14 @@
 %{?_javapackages_macros:%_javapackages_macros}
 Name:           jsch-agent-proxy
-Version:        0.0.7
-Release:        6.3
+Version:        0.0.9
+Release:        1
 Group:		Development/Java
 Summary:        Proxy to ssh-agent and Pageant in Java
 License:        BSD
 URL:            https://www.jcraft.com/jsch-agent-proxy/
 BuildArch:      noarch
 
-Source0:        https://github.com/ymnk/jsch-agent-proxy/archive/%{name}-%{version}.tar.gz
+Source0:        https://github.com/ymnk/jsch-agent-proxy/archive/12c3d64fc2b0a4fd37659369edfdee26e48954e2.tar.gz#/%{name}-%{version}.tar.gz
 
 BuildRequires:  maven-local
 BuildRequires:  mvn(com.jcraft:jsch)
@@ -90,7 +90,7 @@ Summary:        API documentation for %{name}
 This package provides %{summary}.
 
 %prep
-%setup -q
+%setup -q -n jsch-agent-proxy-12c3d64fc2b0a4fd37659369edfdee26e48954e2
 
 # Put parent POM together with core module
 %mvn_package :jsch.agentproxy jsch.agentproxy.core
