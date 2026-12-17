@@ -1,0 +1,164 @@
+diff -ru a/jsch-agent-proxy-connector-factory/pom.xml b/jsch-agent-proxy-connector-factory/pom.xml
+--- a/jsch-agent-proxy-connector-factory/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-connector-factory/pom.xml	2026-12-17 22:28:42.078881954 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.connector-factory</artifactId>
+   <name>a connector factory</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/jsch-agent-proxy-core/pom.xml b/jsch-agent-proxy-core/pom.xml
+--- a/jsch-agent-proxy-core/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-core/pom.xml	2026-12-17 22:28:42.078859724 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.core</artifactId>
+   <name>jsch-agent-proxy core library</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+   </dependencies>
+diff -ru a/jsch-agent-proxy-jsch/pom.xml b/jsch-agent-proxy-jsch/pom.xml
+--- a/jsch-agent-proxy-jsch/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-jsch/pom.xml	2026-12-17 22:28:42.078955795 +0100
+@@ -14,7 +14,7 @@
+ 
+   <dependencies>
+     <dependency>
+-      <groupId>com.jcraft</groupId>
++      <groupId>com.github.mwiede</groupId>
+       <artifactId>jsch</artifactId>
+       <version>${jsch.version}</version>
+     </dependency>
+diff -ru a/jsch-agent-proxy-pageant/pom.xml b/jsch-agent-proxy-pageant/pom.xml
+--- a/jsch-agent-proxy-pageant/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-pageant/pom.xml	2026-12-17 22:28:42.078815203 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.pageant</artifactId>
+   <name>a connector for Pageant using JNA</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/jsch-agent-proxy-sshagent/pom.xml b/jsch-agent-proxy-sshagent/pom.xml
+--- a/jsch-agent-proxy-sshagent/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-sshagent/pom.xml	2026-12-17 22:28:42.078790842 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.sshagent</artifactId>
+   <name>a connector for ssh-agent</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/jsch-agent-proxy-usocket-jna/pom.xml b/jsch-agent-proxy-usocket-jna/pom.xml
+--- a/jsch-agent-proxy-usocket-jna/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-usocket-jna/pom.xml	2026-12-17 22:28:42.078723981 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.usocket-jna</artifactId>
+   <name>an implementation of USocketFactory using JNA</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/jsch-agent-proxy-usocket-junixsocket/pom.xml b/jsch-agent-proxy-usocket-junixsocket/pom.xml
+--- a/jsch-agent-proxy-usocket-junixsocket/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-usocket-junixsocket/pom.xml	2026-12-17 22:28:42.078696591 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.usocket-junixsocket</artifactId>
+   <name>an implementation of USocketFactory using junixsocket</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/jsch-agent-proxy-usocket-nc/pom.xml b/jsch-agent-proxy-usocket-nc/pom.xml
+--- a/jsch-agent-proxy-usocket-nc/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/jsch-agent-proxy-usocket-nc/pom.xml	2026-12-17 22:28:42.078659490 +0100
+@@ -11,7 +11,7 @@
+ 
+   <artifactId>jsch.agentproxy.usocket-nc</artifactId>
+   <name>an implementation of USocketFactory using netcat</name>
+-  <packaging>bundle</packaging>
++  <packaging>jar</packaging>
+ 
+   <dependencies>
+     <dependency>
+diff -ru a/pom.xml b/pom.xml
+--- a/pom.xml	2014-11-20 13:43:02.000000000 +0100
++++ b/pom.xml	2026-12-17 22:28:42.077776484 +0100
+@@ -28,7 +28,7 @@
+     <module>jsch-agent-proxy-core</module>
+     <module>jsch-agent-proxy-connector-factory</module>
+     <module>jsch-agent-proxy-jsch</module>
+-    <module>jsch-agent-proxy-sshj</module>
++    <!-- jsch-agent-proxy-sshj needs a library that is not packaged -->
+     <module>jsch-agent-proxy-pageant</module>
+     <module>jsch-agent-proxy-sshagent</module>
+     <module>jsch-agent-proxy-usocket-jna</module>
+@@ -36,13 +36,13 @@
+     <module>jsch-agent-proxy-usocket-junixsocket</module>
+ -->
+     <module>jsch-agent-proxy-usocket-nc</module>
+-    <module>jsch-agent-proxy-svnkit-trilead-ssh2</module>
++    <!-- jsch-agent-proxy-svnkit-trilead-ssh2 needs a library that is not packaged -->
+   </modules>
+ 
+   <properties>
+     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+-    <jsch.version>0.1.49</jsch.version>
++    <jsch.version>0.2.26</jsch.version>
+     <jna.version>4.1.0</jna.version>
+     <trilead.version>1.0.0-build217</trilead.version>
+   </properties>
+@@ -80,18 +80,6 @@
+     <plugins>
+       <plugin>
+         <groupId>org.apache.maven.plugins</groupId>
+-        <artifactId>maven-source-plugin</artifactId>
+-        <executions>
+-          <execution>
+-            <id>attach-sources</id>
+-            <goals>
+-              <goal>jar</goal>
+-            </goals>
+-          </execution>
+-        </executions>
+-      </plugin>
+-      <plugin>
+-        <groupId>org.apache.maven.plugins</groupId>
+         <artifactId>maven-compiler-plugin</artifactId>
+         <version>2.3.2</version>
+         <configuration>
+@@ -126,20 +114,7 @@
+         </executions>
+       </plugin>
+ -->
+-      <plugin>
+-        <groupId>org.apache.felix</groupId>
+-        <artifactId>maven-bundle-plugin</artifactId>
+-        <version>2.3.7</version>
+-        <extensions>true</extensions>
+-      </plugin>
+     </plugins>
+-    <extensions>
+-      <extension>
+-        <groupId>org.apache.maven.wagon</groupId>
+-         <artifactId>wagon-ssh-external</artifactId>
+-         <version>1.0-alpha-5</version>
+-      </extension>
+-    </extensions>
+   </build>
+ 
+   <parent>

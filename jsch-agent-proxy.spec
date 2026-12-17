@@ -9,16 +9,15 @@ URL:            https://www.jcraft.com/jsch-agent-proxy/
 BuildArch:      noarch
 
 Source0:        https://github.com/ymnk/jsch-agent-proxy/archive/12c3d64fc2b0a4fd37659369edfdee26e48954e2.tar.gz#/%{name}-%{version}.tar.gz
+Patch0:         jsch-agent-proxy-0.0.9-system-deps.patch
 
 BuildRequires:  maven-local
-BuildRequires:  mvn(com.jcraft:jsch)
-BuildRequires:  mvn(com.trilead:trilead-ssh2)
+BuildRequires:  mvn(com.github.mwiede:jsch)
+BuildRequires:  mvn(org.apache.maven.plugins:maven-compiler-plugin)
+BuildRequires:  mvn(org.apache.maven.plugins:maven-jar-plugin)
 BuildRequires:  mvn(net.java.dev.jna:jna)
 BuildRequires:  mvn(net.java.dev.jna:platform)
-BuildRequires:  mvn(net.schmizz:sshj)
-BuildRequires:  mvn(org.apache.felix:maven-bundle-plugin)
-BuildRequires:  mvn(org.apache.maven.plugins:maven-source-plugin)
-BuildRequires:  mvn(org.apache.maven.wagon:wagon-ssh-external)
+BuildRequires:  mvn(org.apache.maven.plugins:maven-javadoc-plugin)
 BuildRequires:  mvn(org.sonatype.oss:oss-parent:pom:)
 
 %description
@@ -59,18 +58,6 @@ Summary:        ssh-agent connector for jsch-agent-proxy
 %description sshagent
 %{summary}.
 
-%package sshj
-Summary:        sshj connector for jsch-agent-proxy
-
-%description sshj
-%{summary}.
-
-%package trilead-ssh2
-Summary:        trilead-ssh2 connector for jsch-agent-proxy
-
-%description trilead-ssh2
-%{summary}.
-
 %package usocket-jna
 Summary:        USocketFactory implementation using JNA
 
@@ -91,6 +78,7 @@ This package provides %{summary}.
 
 %prep
 %setup -q -n jsch-agent-proxy-12c3d64fc2b0a4fd37659369edfdee26e48954e2
+%patch 0 -p1
 
 # Put parent POM together with core module
 %mvn_package :jsch.agentproxy jsch.agentproxy.core
@@ -110,8 +98,6 @@ This package provides %{summary}.
 %files jsch -f .mfiles-jsch.agentproxy.jsch
 %files pageant -f .mfiles-jsch.agentproxy.pageant
 %files sshagent -f .mfiles-jsch.agentproxy.sshagent
-%files sshj -f .mfiles-jsch.agentproxy.sshj
-%files trilead-ssh2 -f .mfiles-jsch.agentproxy.svnkit-trilead-ssh2
 %files usocket-jna -f .mfiles-jsch.agentproxy.usocket-jna
 %files usocket-nc -f .mfiles-jsch.agentproxy.usocket-nc
 
