@@ -11,7 +11,11 @@ BuildArch:      noarch
 Source0:        https://github.com/ymnk/jsch-agent-proxy/archive/12c3d64fc2b0a4fd37659369edfdee26e48954e2.tar.gz#/%{name}-%{version}.tar.gz
 Patch0:         jsch-agent-proxy-0.0.9-system-deps.patch
 
-BuildRequires:  maven-local
+BuildRequires:  java-current-devel
+BuildRequires:  maven
+BuildRequires:  sysjar
+BuildRequires:  javapackages-common
+BuildRequires:  javapackages-filesystem
 BuildRequires:  mvn(com.github.mwiede:jsch)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-compiler-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-jar-plugin)
@@ -76,17 +80,36 @@ Summary:        USocketFactory implementation using Netcat
 # be installed. The jars do not need generated javadoc.
 %pom_remove_plugin org.apache.maven.plugins:maven-javadoc-plugin
 
-# Put parent POM together with core module
-%mvn_package :jsch.agentproxy jsch.agentproxy.core
-
 %build
-%mvn_build -s
+# Cooker does not ship xmvn. sysjar builds against the system jars.
+%sysjar_mvn package
 
 %install
-%mvn_install
+# The parent is a pom-packaged artifact. Ship it with the core module.
+sysjar install --buildroot %{buildroot} \
+    --artifact pom.xml \
+    --artifact jsch-agent-proxy-core/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.core
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-connector-factory/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.connector-factory
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-jsch/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.jsch
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-pageant/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.pageant
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-sshagent/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.sshagent
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-usocket-jna/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.usocket-jna
+sysjar install --buildroot %{buildroot} \
+    --artifact jsch-agent-proxy-usocket-nc/pom.xml \
+    --filelist .mfiles-jsch.agentproxy.usocket-nc
 
 %files core -f .mfiles-jsch.agentproxy.core
-%dir %{_javadir}/%{name}
 %doc README README.md
 %doc LICENSE.txt
 
