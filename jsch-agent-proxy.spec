@@ -17,7 +17,6 @@ BuildRequires:  mvn(org.apache.maven.plugins:maven-compiler-plugin)
 BuildRequires:  mvn(org.apache.maven.plugins:maven-jar-plugin)
 BuildRequires:  mvn(net.java.dev.jna:jna)
 BuildRequires:  mvn(net.java.dev.jna:platform)
-BuildRequires:  mvn(org.apache.maven.plugins:maven-javadoc-plugin)
 BuildRequires:  mvn(org.sonatype.oss:oss-parent:pom:)
 
 %description
@@ -70,15 +69,12 @@ Summary:        USocketFactory implementation using Netcat
 %description usocket-nc
 %{summary}.
 
-%package        javadoc
-Summary:        API documentation for %{name}
-
-%description    javadoc
-This package provides %{summary}.
-
 %prep
 %setup -q -n jsch-agent-proxy-12c3d64fc2b0a4fd37659369edfdee26e48954e2
 %patch 0 -p1
+# aarch64 has only maven-javadoc-plugin 2.10.1, and that build cannot
+# be installed. The jars do not need generated javadoc.
+%pom_remove_plugin org.apache.maven.plugins:maven-javadoc-plugin
 
 # Put parent POM together with core module
 %mvn_package :jsch.agentproxy jsch.agentproxy.core
@@ -100,9 +96,6 @@ This package provides %{summary}.
 %files sshagent -f .mfiles-jsch.agentproxy.sshagent
 %files usocket-jna -f .mfiles-jsch.agentproxy.usocket-jna
 %files usocket-nc -f .mfiles-jsch.agentproxy.usocket-nc
-
-%files javadoc -f .mfiles-javadoc
-%doc LICENSE.txt
 
 %changelog
 * Sun Jun 08 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.0.7-6
